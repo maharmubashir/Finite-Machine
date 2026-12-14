@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern Recognition System</title>
+<link rel="icon" type="image/png" href="images/logo1.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <div class="brand">
+      <h1>Pattern Recognition</h1>
+      <p>Regular Expression to Finite Automaton</p>
+    </div>
+
+    <div class="regex-entry">
+      <label for="regexInput">Regular expression</label>
+      <input id="regexInput" type="text" placeholder="Example: (0+1)*01 or (a+b)*abb" autocomplete="off" spellcheck="false">
+      <button id="generateBtn" class="btn primary">Generate FA</button>
+      <p id="regexError" class="error" role="alert" hidden></p>
+      <div class="chips" aria-label="Examples">
+        <button class="chip" data-ex="(0+1)*01">(0+1)*01</button>
+        <button class="chip" data-ex="(a+b)*abb">(a+b)*abb</button>
+        <button class="chip" data-ex="0*1*">0*1*</button>
+        <button class="chip" data-ex="(01+10)*">(01+10)*</button>
+        <span class="syntax"><code>+</code> or &nbsp;<code>*</code> star &nbsp;a–z, 0–9</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <label for="binaryInput">Test string</label>
+      <input id="binaryInput" type="text" placeholder="Generate an FA first" aria-label="String to test" autocomplete="off" spellcheck="false" maxlength="24">
+      <button id="submitBtn" class="btn primary">Run</button>
+      <button id="resetBtn" class="btn ghost">Reset</button>
+      <p class="error" id="inputError" role="alert" hidden></p>
+    </div>
+  </header>
+
+  <div class="panels">
+    <section class="card stage">
+      <div class="readout">
+        <span>State <strong id="currentState">-</strong></span>
+        <span id="animationMessage" class="msg">Generate an FA to begin</span>
+      </div>
+      <div id="tape" class="tape" aria-hidden="true"></div>
+      <div class="diagram">
+        <svg id="dfaDiagram" preserveAspectRatio="xMidYMid meet" viewBox="0 0 900 500" role="img" aria-label="Generated finite automaton"></svg>
+      </div>
+      <div id="result" class="result" aria-live="polite">Enter a regular expression and generate FA.</div>
+    </section>
+
+    <aside class="card side">
+      <section class="transition-section">
+        <h2>Transition table</h2>
+        <table id="transitionTable">
+          <thead id="transitionHead"><tr><th>State</th><th>0</th><th>1</th></tr></thead>
+          <tbody id="transitionBody"></tbody>
+        </table>
+        <p class="legend">→ start state &nbsp;·&nbsp; ✓ accepting state</p>
+      </section>
+
+      <section class="arduino-section">
+        <h2>Arduino hardware</h2>
+        <p>Upload <code>arduino_dfa.ino</code>, then connect (Chrome or Edge, https or localhost).</p>
+        <button id="connectArduinoBtn" class="btn primary" type="button">Connect Arduino</button>
+        <button id="checkArduinoBtn" class="btn ghost" type="button" disabled>Test with Arduino</button>
+        <p id="connectionStatus">Arduino not connected</p>
+        <p id="arduinoResult">Hardware result will appear here.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
