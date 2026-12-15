@@ -53,7 +53,7 @@ code {
   display: grid;
   grid-template-columns: .8fr 1.5fr 1fr;
   align-items: start;
-  gap: 16px
+  gap: 16px;
 }
 
 h1 {
